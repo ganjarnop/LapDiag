@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultasi - LapDiag</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <span class="logo-icon">L</span>
+                LapDiag
+            </a>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/konsultasi" class="active">Konsultasi</a>
+                <a href="/#tentang">Tentang</a>
+            </div>
+
+            <a href="/" class="nav-button">Kembali Home</a>
+        </div>
+    </nav>
+
+    <!-- Consultation -->
+    <section class="consultation">
+        <div class="container">
+
+            <div class="consult-header">
+                <span class="tag">
+                    <span></span> KONSULTASI LAPTOP
+                </span>
+
+                <h1>Identifikasi Gejala <span>Kerusakan Laptop</span></h1>
+
+                <p>
+                    Pilih gejala yang sedang dialami laptop Anda.
+                    Sistem akan menggunakan informasi tersebut untuk
+                    membantu mengidentifikasi kemungkinan kerusakan.
+                </p>
+            </div>
+
+            <form action="/diagnosa" method="POST">
+
+                <div class="consult-box">
+                    <div class="consult-box-header">
+                        <div>
+                            <h3>Pilih Gejala Kerusakan</h3>
+                            <p>Centang semua gejala yang sesuai dengan kondisi laptop Anda.</p>
+                        </div>
+                        <span class="step-label">STEP 01</span>
+                    </div>
+
+                    <div class="symptom-list">
+
+                        <label class="symptom-item">
+                            <input type="checkbox" name="gejala" value="G01">
+                            <span class="custom-check"></span>
+                            <span class="symptom-number">01</span>
+                            <span class="symptom-info">
+                                <strong>Laptop tidak bisa menyala</strong>
+                                <small>Laptop tidak merespons saat tombol power ditekan.</small>
+                            </span>
+                        </label>
+
+                        <label class="symptom-item">
+                            <input type="checkbox" name="gejala" value="G02">
+                            <span class="custom-check"></span>
+                            <span class="symptom-number">02</span>
+                            <span class="symptom-info">
+                                <strong>Laptop sering mati sendiri</strong>
+                                <small>Laptop tiba-tiba mati ketika sedang digunakan.</small>
+                            </span>
+                        </label>
+
+                        <label class="symptom-item">
+                            <input type="checkbox" name="gejala" value="G03">
+                            <span class="custom-check"></span>
+                            <span class="symptom-number">03</span>
+                            <span class="symptom-info">
+                                <strong>Laptop terasa panas</strong>
+                                <small>Suhu laptop meningkat secara tidak normal.</small>
+                            </span>
+                        </label>
+
+                        <label class="symptom-item">
+                            <input type="checkbox" name="gejala" value="G04">
+                            <span class="custom-check"></span>
+                            <span class="symptom-number">04</span>
+                            <span class="symptom-info">
+                                <strong>Layar laptop hitam</strong>
+                                <small>Layar tidak menampilkan gambar saat laptop dinyalakan.</small>
+                            </span>
+                        </label>
+
+                        <label class="symptom-item">
+                            <input type="checkbox" name="gejala" value="G05">
+                            <span class="custom-check"></span>
+                            <span class="symptom-number">05</span>
+                            <span class="symptom-info">
+                                <strong>Laptop berjalan sangat lambat</strong>
+                                <small>Aplikasi membutuhkan waktu lama untuk dibuka.</small>
+                            </span>
+                        </label>
+
+                        <label class="symptom-item">
+                            <input type="checkbox" name="gejala" value="G06">
+                            <span class="custom-check"></span>
+                            <span class="symptom-number">06</span>
+                            <span class="symptom-info">
+                                <strong>Baterai tidak mengisi daya</strong>
+                                <small>Persentase baterai tidak bertambah ketika charger dipasang.</small>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    {% if error %}
+                    <div class="error-message">{{ error }}</div>
+                    {% endif %}
+
+                    <div class="consult-footer">
+                        <p>Pastikan gejala yang dipilih sesuai dengan kondisi laptop.</p>
+                        <button type="submit" class="primary-button">
+                            Analisis Kerusakan →
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+            <div class="consult-note">
+                <span>ⓘ</span>
+                Hasil diagnosa merupakan identifikasi awal berdasarkan gejala
+                dan aturan pengetahuan yang tersedia.
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <a href="/" class="logo">
+                <span class="logo-icon">L</span>
+                LapDiag
+            </a>
+            <p>© 2026 LapDiag. Sistem Pakar Diagnosa Kerusakan Laptop.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

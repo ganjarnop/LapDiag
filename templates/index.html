@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LapDiag - Sistem Pakar Diagnosa Laptop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="/" class="logo">
+                <span class="logo-icon">L</span>
+                LapDiag
+            </a>
+
+            <div class="nav-links">
+                <a href="/" class="active">Home</a>
+                <a href="#fitur">Fitur</a>
+                <a href="#tentang">Tentang</a>
+            </div>
+
+            <a href="/konsultasi" class="nav-button">Mulai Diagnosa</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+
+            <div class="hero-text">
+                <div class="tag">
+                    <span></span> SISTEM PAKAR BERBASIS WEB
+                </div>
+
+                <h1>Kenali Masalah Laptopmu dengan <span>Lebih Mudah.</span></h1>
+
+                <p>
+                    Temukan kemungkinan kerusakan laptop melalui sistem
+                    diagnosa cerdas berdasarkan gejala yang kamu alami.
+                    Cepat, mudah, dan informatif.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="/konsultasi" class="primary-button">
+                        Mulai Diagnosa →
+                    </a>
+                    <a href="#tentang" class="secondary-button">
+                        Pelajari Lebih Lanjut
+                    </a>
+                </div>
+
+                <div class="hero-info">
+                    <div>
+                        <strong>01</strong>
+                        <span>Pilih Gejala</span>
+                    </div>
+                    <div>
+                        <strong>02</strong>
+                        <span>Analisis Sistem</span>
+                    </div>
+                    <div>
+                        <strong>03</strong>
+                        <span>Hasil Diagnosa</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="circle-bg"></div>
+                <div class="laptop-card">
+                    <div class="laptop-top">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="laptop-screen">
+                        <div class="screen-icon">⌘</div>
+                        <h3>System Diagnosis</h3>
+                        <p>Analisis kondisi perangkat</p>
+                        <div class="scan-line"></div>
+                        <div class="scan-status">
+                            <span></span> System Ready
+                        </div>
+                    </div>
+                    <div class="laptop-base"></div>
+                </div>
+
+                <div class="floating-card">
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <strong>Smart Diagnosis</strong>
+                        <p>Analisis berbasis aturan</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="fitur">
+        <div class="container">
+            <div class="section-heading">
+                <span>FITUR APLIKASI</span>
+                <h2>Diagnosa Lebih Mudah dan Terarah</h2>
+                <p>Beberapa fitur untuk membantu mengenali masalah laptop.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⌕</div>
+                    <h3>Identifikasi Gejala</h3>
+                    <p>Pilih gejala kerusakan yang dialami pada laptop.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚙</div>
+                    <h3>Analisis Cerdas</h3>
+                    <p>Sistem memproses gejala menggunakan metode Forward Chaining.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✓</div>
+                    <h3>Hasil Diagnosa</h3>
+                    <p>Dapatkan kemungkinan kerusakan beserta penjelasannya.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="tentang">
+        <div class="container about-content">
+            <div>
+                <span class="about-label">TENTANG APLIKASI</span>
+                <h2>Membantu Memahami Kondisi Laptop Anda</h2>
+            </div>
+            <p>
+                LapDiag merupakan aplikasi sistem pakar yang dirancang
+                untuk membantu pengguna mengidentifikasi kemungkinan
+                kerusakan laptop berdasarkan gejala yang dipilih.
+                Sistem menggunakan metode Forward Chaining dalam
+                proses penalarannya.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <a href="/" class="logo">
+                <span class="logo-icon">L</span>
+                LapDiag
+            </a>
+            <p>© 2026 LapDiag. Sistem Pakar Diagnosa Kerusakan Laptop.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

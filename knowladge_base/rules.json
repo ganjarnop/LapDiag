@@ -1,0 +1,87 @@
+{
+    "symptoms": {
+    "G01": "Laptop tidak bisa menyala",
+    "G02": "Laptop sering mati sendiri",
+    "G03": "Laptop terasa panas",
+    "G04": "Layar laptop hitam",
+    "G05": "Laptop berjalan sangat lambat",
+    "G06": "Baterai tidak mengisi daya"
+    },
+    "rules": [
+    {
+        "id": "R01",
+        "conditions": [
+        "G01"
+        ],
+        "conclusion": "K01"
+    },
+    {
+        "id": "R02",
+        "conditions": [
+        "G02",
+        "G03"
+        ],
+        "conclusion": "K02"
+    },
+    {
+        "id": "R03",
+        "conditions": [
+        "G03"
+        ],
+        "conclusion": "K03"
+    },
+    {
+        "id": "R04",
+        "conditions": [
+        "G04"
+        ],
+        "conclusion": "K04"
+    },
+    {
+        "id": "R05",
+        "conditions": [
+        "G05"
+        ],
+        "conclusion": "K05"
+    },
+    {
+        "id": "R06",
+        "conditions": [
+        "G06"
+        ],
+        "conclusion": "K06"
+    }
+    ],
+    "diagnoses": {
+    "K01": {
+        "nama": "Kerusakan Power Supply / Adaptor / Baterai",
+        "penyebab": "Adaptor charger rusak, kabel power putus, port DC-in longgar, atau baterai drop total.",
+        "solusi": "Coba gunakan charger lain yang kompatibel, periksa kondisi kabel, atau ganti baterai."
+    },
+    "K02": {
+        "nama": "Overheat Ekstrem (Kombinasi Mati Sendiri & Panas)",
+        "penyebab": "Sirkulasi udara terhambat debu tebal pada kipas/heatsink, pasta termal mengering, atau thermal throttling.",
+        "solusi": "Bersihkan komponen internal dari debu, ganti thermal paste CPU/GPU, dan gunakan cooling pad."
+    },
+    "K03": {
+        "nama": "Sistem Pendingin Bermasalah (Overheat)",
+        "penyebab": "Kipas pendingin (fan) mati atau berputar lambat, ventilasi udara tertutup kotoran/debu, atau laptop digunakan di atas permukaan yang empuk (seperti kasur/bantal) sehingga menutup lubang sirkulasi.",
+        "solusi": "Bersihkan kipas pendingin secara berkala, pastikan ventilasi tidak terhalang, dan gunakan laptop di permukaan yang keras/datar."
+    },
+    "K04": {
+        "nama": "Kerusakan pada Layar atau RAM (No Display)",
+        "penyebab": "Kabel fleksibel LCD longgar, kerusakan panel layar, atau modul RAM kotor sehingga gagal booting.",
+        "solusi": "Coba hubungkan ke monitor eksternal atau bersihkan dan pasang ulang kepingan RAM."
+    },
+    "K05": {
+        "nama": "Kinerja Sistem Lambat (Storage / Bottleneck)",
+        "penyebab": "Harddisk (HDD) mengalami bad sector, penyimpanan penuh, atau terlalu banyak aplikasi background.",
+        "solusi": "Upgrade penyimpanan dari HDD ke SSD, bersihkan file sampah, dan kurangi aplikasi startup."
+    },
+    "K06": {
+        "nama": "Masalah Pengisian Daya (Charging Error)",
+        "penyebab": "IC charger pada motherboard rusak, adaptor tidak sesuai, atau port charging kotor.",
+        "solusi": "Periksa port charging atau bawa ke teknisi untuk pengecekan jalur daya motherboard."
+    }
+    }
+}
