@@ -10,7 +10,7 @@ html {
 }
 
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     color: #1E293B;
     background: #FFFFFF;
 }
@@ -696,3 +696,133 @@ footer {
     }
 }
 
+/* JUDUL DAN LOGO TETAP MENGGUNAKAN INTER */
+.logo,
+.logo *,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* =========================
+   HOMEPAGE BARU LAPDIAG
+========================= */
+
+/* HERO */
+.hero {
+    background: #FFFFFF;
+    padding: 95px 0 85px;
+}
+
+.hero h1 {
+    color: #1E293B;
+}
+
+.hero-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 21px;
+    font-weight: 500;
+    color: #475569;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.hero-text > p {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ILUSTRASI */
+.hero-visual {
+    min-height: 400px;
+}
+
+.circle-bg {
+    background: #F1F5F9;
+}
+
+/* CARA KERJA */
+.how-works {
+    background: #FFFFFF;
+    padding: 75px 0 90px;
+}
+
+.work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.work-card {
+    position: relative;
+    padding: 30px;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    background: #FFFFFF;
+    transition: .2s;
+}
+
+.work-card:hover {
+    border-color: #93C5FD;
+    transform: translateY(-5px);
+}
+
+.work-number {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2563EB;
+    margin-bottom: 22px;
+}
+
+.work-card h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    margin: 20px 0 10px;
+}
+
+.work-card p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #64748B;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+    }
+
+    .work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+}
+
+/* ILUSTRASI LAPTOP 3D */
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.hero-illustration {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    object-fit: contain;
+}

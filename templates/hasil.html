@@ -1,132 +1,245 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hasil Diagnosa - LapDiag</title>
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
-    <!-- Navbar -->
     <nav class="navbar">
         <div class="container nav-content">
             <a href="/" class="logo">
                 <span class="logo-icon">L</span>
                 LapDiag
             </a>
-
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <a href="/konsultasi">Konsultasi</a>
-            </div>
-
             <a href="/konsultasi" class="nav-button">Konsultasi Lagi</a>
         </div>
     </nav>
 
-    <!-- Hasil Konsultasi -->
     <section class="consultation">
         <div class="container">
 
             <div class="consult-header">
-                <span class="tag">
-                    <span></span> HASIL ANALISIS SISTEM PAKAR
-                </span>
-
+                <span class="tag">HASIL ANALISIS SISTEM PAKAR</span>
                 <h1>Hasil Diagnosa <span>Kerusakan Laptop</span></h1>
-
                 <p>
-                    Berikut adalah hasil analisis menggunakan metode 
-                    <em>Forward Chaining</em> berdasarkan gejala yang Anda pilih.
+                    Berikut hasil analisis menggunakan metode
+                    <em>Forward Chaining</em> berdasarkan gejala
+                    yang telah dikonfirmasi.
                 </p>
             </div>
 
             <div class="consult-box">
 
+                <!-- HASIL DIAGNOSIS BERHASIL -->
                 {% if result.status == 'success' %}
-                    
+
+                    <div style="margin-bottom: 20px;">
+                        <span class="tag">DIAGNOSIS DITEMUKAN</span>
+
+                        <p style="color: #64748b;">
+                            Sistem menemukan {{ result.results|length }}
+                            kemungkinan diagnosis berdasarkan aturan
+                            yang cocok.
+                        </p>
+                    </div>
+
+                    <!-- MENAMPILKAN SETIAP HASIL DIAGNOSIS -->
                     {% for item in result.results %}
-                    <div style="background: #eef7ff; border-left: 4px solid #2563eb; padding: 20px; border-radius: 6px; margin-bottom: 25px;">
-                        <span class="tag" style="background: #2563eb; color: white; margin-bottom: 8px; display: inline-block;">
-                            DIAGNOSA KEMUNGKINAN
-                        </span>
-                        <h2 style="color: #1e293b; margin-top: 5px; margin-bottom: 15px;">{{ item.nama }}</h2>
-                        
+
+                    <div style="
+                        background: #eef7ff;
+                        border-left: 4px solid #2563eb;
+                        padding: 20px;
+                        border-radius: 6px;
+                        margin-bottom: 25px;
+                    ">
+
+                    
+
+                        <h2 style="
+                            color: #1e293b;
+                            margin-top: 5px;
+                            margin-bottom: 15px;
+                        ">
+                            {{ item.nama }}
+                        </h2>
+
                         <div style="margin-bottom: 15px;">
-                            <strong style="color: #0f172a; display: block; margin-bottom: 5px;">Disebabkan Oleh:</strong>
-                            <p style="color: #475569; margin: 0; line-height: 1.6;">{{ item.penyebab }}</p>
+                            <strong> Kemungkinan Penyebab:</strong>
+
+                            <p style="
+                                color: #475569;
+                                margin: 5px 0;
+                                line-height: 1.6;
+                            ">
+                                {{ item.penyebab }}
+                            </p>
                         </div>
 
-                        <div>
-                            <strong style="color: #0f172a; display: block; margin-bottom: 5px;">Solusi / Perbaikan:</strong>
-                            <p style="color: #475569; margin: 0; line-height: 1.6;">{{ item.solusi }}</p>
+                        <div style="margin-bottom: 15px;">
+                            <strong>Solusi / Perbaikan:</strong>
+
+                            <p style="
+                                color: #475569;
+                                margin: 5px 0;
+                                line-height: 1.6;
+                            ">
+                                {{ item.solusi }}
+                            </p>
                         </div>
+
+                        <div style="font-size: 13px; color: #475569;">
+                            <strong>Aturan yang menghasilkan diagnosis:</strong>
+                            {{ item.rules | join(', ') }}
+                        </div>
+
                     </div>
+
                     {% endfor %}
 
-                    <div style="margin-top: 15px; font-size: 13px; color: #64748b; border-top: 1px solid #cbd5e1; padding-top: 15px; margin-bottom: 25px;">
-                        <em>Aturan Aktif (Fired Rules): </em> <strong>{{ result.fired_rules | join(', ') }}</strong>
+                <!-- INPUT TIDAK VALID -->
+                {% elif result.status == 'invalid' %}
+
+                    <div style="
+                        background: #fef2f2;
+                        border-left: 4px solid #dc2626;
+                        padding: 20px;
+                        border-radius: 6px;
+                        color: #991b1b;
+                    ">
+                        <h3>Input Tidak Valid</h3>
+                        <p>{{ result.message }}</p>
                     </div>
 
+                <!-- DIAGNOSIS TIDAK DITEMUKAN -->
                 {% else %}
 
-                    <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 20px; border-radius: 6px; margin-bottom: 25px; color: #991b1b;">
-                        <h3 style="margin-top: 0; margin-bottom: 10px;">{{ result.nama_kerusakan }}</h3>
-                        <p style="margin-bottom: 10px;">{{ result.penyebab }}</p>
-                        <p style="margin: 0;"><strong>Saran:</strong> {{ result.solusi }}</p>
+                    <div style="
+                        background: #fef2f2;
+                        border-left: 4px solid #dc2626;
+                        padding: 20px;
+                        border-radius: 6px;
+                        color: #991b1b;
+                    ">
+                        <h3>Diagnosis Belum Ditemukan</h3>
+
+                        <p>
+                            {{ result.message or
+                            'Kombinasi gejala yang dikonfirmasi belum cocok dengan aturan basis pengetahuan.' }}
+                        </p>
+
+                        <p>
+                            <strong>Saran:</strong>
+                            Periksa kembali kondisi laptop atau
+                            konsultasikan kepada teknisi.
+                        </p>
                     </div>
 
                 {% endif %}
 
-                <h3 style="margin-top: 30px; margin-bottom: 15px;">Daftar Gejala yang Anda Pilih</h3>
-                <div class="symptom-list">
-                    {% for kode in gejala %}
-                    <div class="symptom-item" style="display: flex; align-items: center; padding: 12px 15px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; margin-bottom: 8px; cursor: default;">
-                        <span class="symptom-number" style="font-weight: bold; margin-right: 15px; color: #2563eb;">{{ kode }}</span>
-                        <span class="symptom-info">
-                            {% if kode == 'G01' %}
-                                <strong>Laptop tidak bisa menyala</strong>
-                            {% elif kode == 'G02' %}
-                                <strong>Laptop sering mati sendiri</strong>
-                            {% elif kode == 'G03' %}
-                                <strong>Laptop terasa panas</strong>
-                            {% elif kode == 'G04' %}
-                                <strong>Layar laptop hitam</strong>
-                            {% elif kode == 'G05' %}
-                                <strong>Laptop berjalan sangat lambat</strong>
-                            {% elif kode == 'G06' %}
-                                <strong>Baterai tidak mengisi daya</strong>
-                            {% else %}
-                                <strong>Gejala {{ kode }}</strong>
-                            {% endif %}
-                        </span>
-                    </div>
-                    {% endfor %}
+
+                <!-- GEJALA YANG DIPILIH DAN DIKONFIRMASI -->
+                <div style="
+                    margin-top: 30px;
+                    border-top: 1px solid #e2e8f0;
+                    padding-top: 20px;
+                ">
+
+                    <h3 style="margin-bottom: 15px;">
+                        Gejala yang Berhasil Dikonfirmasi
+                    </h3>
+
+                    {% if gejala %}
+
+                        {% for kode in gejala %}
+
+                        <div style="
+                            display: flex;
+                            align-items: center;
+                            padding: 12px 15px;
+                            background: #f8fafc;
+                            border: 1px solid #e2e8f0;
+                            border-radius: 6px;
+                            margin-bottom: 8px;
+                        ">
+
+                    
+
+                            <span style="color: #334155;">
+
+                                {% if kode == 'G01' %}
+                                    Laptop tidak bisa menyala
+                                {% elif kode == 'G02' %}
+                                    Laptop sering mati sendiri
+                                {% elif kode == 'G03' %}
+                                    Laptop terasa panas
+                                {% elif kode == 'G04' %}
+                                    Layar laptop hitam
+                                {% elif kode == 'G05' %}
+                                    Laptop berjalan sangat lambat
+                                {% elif kode == 'G06' %}
+                                    Baterai tidak mengisi daya
+                                {% elif kode == 'G07' %}
+                                    Kipas laptop tidak berputar
+                                {% elif kode == 'G08' %}
+                                    Laptop mengeluarkan suara beep
+                                {% elif kode == 'G09' %}
+                                    Laptop sering mengalami blue screen
+                                {% elif kode == 'G10' %}
+                                    Laptop tidak mendeteksi penyimpanan
+                                {% else %}
+                                    Gejala {{ kode }}
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p style="color: #64748b;">
+                            Tidak ada gejala yang berhasil dikonfirmasi.
+                        </p>
+
+                    {% endif %}
+
                 </div>
 
+
+            
+
+                <!-- CATATAN -->
+                <div class="consult-note" style="margin-top: 25px;">
+                    Hasil diagnosis merupakan kemungkinan awal
+                    berdasarkan aturan pengetahuan sistem pakar,
+                    bukan pengganti pemeriksaan langsung oleh teknisi.
+                </div>
+
+
+                <!-- TOMBOL KONSULTASI ULANG -->
                 <div class="consult-footer" style="margin-top: 30px;">
-                    <a href="/konsultasi" class="primary-button" style="text-decoration: none; display: inline-block;">
-                        ← Kembali ke Konsultasi
+
+                    <a href="/konsultasi"
+                        class="primary-button"
+                        style="text-decoration: none; display: inline-block;">
+                        ← Konsultasi Lagi
                     </a>
+
                 </div>
 
             </div>
 
         </div>
     </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <a href="/" class="logo">
-                <span class="logo-icon">L</span>
-                LapDiag
-            </a>
-            <p>© 2026 LapDiag. Sistem Pakar Diagnosa Kerusakan Laptop.</p>
-        </div>
-    </footer>
 
 </body>
 </html>

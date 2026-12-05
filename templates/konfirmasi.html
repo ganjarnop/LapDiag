@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Gejala - LAPDIAG</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px 15px;
+            color: #222;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #1e3a8a;
+        }
+
+        .subtitle {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .gejala {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+
+        .gejala:last-child {
+            border-bottom: none;
+        }
+
+        .pertanyaan {
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .pilihan {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .pilihan label {
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .wajib {
+            color: #dc2626;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="card">
+            <h1>Konfirmasi Gejala</h1>
+
+            <p class="subtitle">
+                Jawab pertanyaan berikut sesuai kondisi laptop Anda.
+                Pertanyaan ini digunakan untuk memastikan gejala yang dipilih.
+            </p>
+
+            <p class="wajib">* Semua pertanyaan wajib dijawab.</p>
+        </div>
+
+        <form action="/proses_konfirmasi" method="POST">
+
+            {% for kode, daftar_pertanyaan in pertanyaan.items() %}
+
+                <div class="card">
+                    <h3> {{ nama_gejala[kode] }}</h3>
+
+                    {% for soal in daftar_pertanyaan %}
+
+                        <div class="gejala">
+
+                            <p class="pertanyaan">
+                                {{ loop.index }}. {{ soal }}
+                            </p>
+
+                            <div class="pilihan">
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="jawaban_{{ kode }}_{{ loop.index0 }}"
+                                        value="ya"
+                                        required
+                                    >
+                                    Ya
+                                </label>
+
+                                <label>
+                                    <input
+                                        type="radio"
+                                        name="jawaban_{{ kode }}_{{ loop.index0 }}"
+                                        value="tidak"
+                                        required
+                                    >
+                                    Tidak
+                                </label>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+                </div>
+
+                <input type="hidden" name="gejala" value="{{ kode }}">
+
+            {% endfor %}
+
+            <button type="submit">Proses Diagnosis</button>
+
+        </form>
+
+    </div>
+</body>
+</html>
